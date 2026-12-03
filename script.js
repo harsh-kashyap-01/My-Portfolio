@@ -11,20 +11,24 @@ function skill() {
     main.innerHTML = `
         <div class="skills">
             <div class="html">
-                <h4>HTML <i class="fa-brands fa-html5" style="color: red;"></i></h4>
+                <h4><i class="fa-brands fa-html5"></i>HTML</h4>
                 <progress max="100" value="80"></progress>
+                <span>80%</span>
             </div>
             <div class="html">
-                <h4>JAVASCRIPT <i class="fa-brands fa-square-js" style="color: yellow;"></i></h4>
+                <h4><i class="fa-brands fa-square-js"></i>JavaScript</h4>
                 <progress max="100" value="50"></progress>
+                <span>50%</span>
             </div>
             <div class="html">
-                <h4>CSS <i class="fa-brands fa-css3-alt" style="color: rgb(27, 169, 217);"></i></h4>
+                <h4><i class="fa-brands fa-css3-alt"></i>CSS</h4>
                 <progress max="100" value="70"></progress>
+                <span>70%</span>
             </div>
             <div class="html">
-                <h4>REACT <i class="fa-brands fa-react" style="color: rgb(0, 255, 157);"></i></h4>
+                <h4><i class="fa-brands fa-react"></i>React</h4>
                 <progress max="100" value="10"></progress>
+                <span>10%</span>
             </div>
         </div>
     `;
@@ -35,20 +39,20 @@ function project() {
     main.innerHTML = `
         <div class="project">
             <div>
-                <h1>FINANCE TRACKER</h1>
                 <img src="images/app.PNG" alt="Finance Tracker">
+                <h1>Finance Tracker</h1>
             </div>
             <div>
-                <h1>BUTTON FACTORY</h1>
                 <img src="images/button-imgs.PNG" alt="Button Factory">
+                <h1>Button Factory</h1>
             </div>
             <div>
-                <h1>TIC TAC TOE</h1>
                 <img src="images/game1.PNG" alt="Tic Tac Toe">
+                <h1>Tic Tac Toe</h1>
             </div>
             <div>
-                <h1>NOTE APP</h1>
                 <img src="images/note.PNG" alt="Note App">
+                <h1>Note App</h1>
             </div>
         </div>
     `;
@@ -71,7 +75,7 @@ function contact() {
                 <i class="fa-brands fa-square-github"></i>GitHub
             </a>
             <a href="https://www.linkedin.com/in/harsh-kashyap-98465241b/" target="_blank">
-                <i class="fa-brands fa-linkedin"></i>Linkedin
+                <i class="fa-brands fa-linkedin"></i>LinkedIn
             </a>
             <a href="mailto:harsh1111kashyap@gmail.com">
                 <i class="fa-solid fa-envelope"></i>Email

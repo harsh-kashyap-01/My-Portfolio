@@ -1,142 +1,124 @@
-/* ================= GLOBAL RESET & BASE ================= */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
-    color: white;
 }
 
-button {
-    cursor: pointer;
+:root {
+    --bg: #fbfbf9;
+    --ink: #1d2024;
+    --muted: #6b7078;
+    --line: #e3e4e0;
+    --accent: #2457c5;
 }
 
 body {
-    width: 100%;
     min-height: 100vh;
-    background: linear-gradient(135deg, rgb(42, 0, 30) 0%, #0a0007 50%, #000000 100%);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 20px 5%;
-    gap: 20px;
+    padding: 0 6%;
 }
 
-/* ================= HEADER (DESKTOP) ================= */
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
 header {
     width: 100%;
-    max-width: 1200px;
+    max-width: 980px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 25px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 0, 200, 0.25);
-    border-radius: 14px;
-    backdrop-filter: blur(8px);
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
 }
 
 .logo h2 {
-    font-size: 1.5rem;
-    letter-spacing: 2px;
+    font-size: 1.3rem;
+    font-weight: 700;
 }
 
 .logo span {
-    color: #fc00b9;
+    color: var(--muted);
+    font-weight: 400;
 }
 
 .nav-buttons {
     display: flex;
-    gap: 25px;
+    gap: 6px;
 }
 
 .nav-buttons button {
-    background: transparent;
+    background: none;
     border: none;
-    border-bottom: 2px solid transparent;
+    color: var(--muted);
     padding: 8px 14px;
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    transition: all 0.25s ease;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    transition: color 0.2s, background 0.2s;
 }
 
-.nav-buttons button:hover,
+.nav-buttons button:hover {
+    color: var(--ink);
+    background: #f0f0ec;
+}
+
 .nav-buttons button.active {
-    color: #fc00b9;
-    border-bottom: 2px solid #fc00b9;
+    color: var(--accent);
+    background: #e9eefb;
+    font-weight: 600;
 }
 
-/* ================= MAIN CONTAINER (DESKTOP) ================= */
 main {
     width: 100%;
-    max-width: 1200px;
-    height: 78vh;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 16px;
-    background: rgba(20, 0, 15, 0.6);
-    padding: 30px;
-    overflow-y: auto;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
+    max-width: 980px;
+    flex: 1;
+    padding: 56px 0 72px;
 }
 
-/* Custom Scrollbar */
-main::-webkit-scrollbar {
-    width: 6px;
-}
-main::-webkit-scrollbar-thumb {
-    background: #fc00b9;
-    border-radius: 10px;
-}
-
-/* ================= ABOUT SECTION ================= */
 .about {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 20px;
+    max-width: 720px;
 }
 
 .about h1 {
-    font-size: 1.8rem;
-    line-height: 1.6;
+    font-size: 1.7rem;
+    line-height: 1.55;
     font-weight: 500;
-    max-width: 850px;
 }
 
-/* ================= SKILLS SECTION ================= */
 .skills {
-    width: 100%;
-    max-width: 750px;
-    margin: auto;
+    max-width: 620px;
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    background: rgb(27, 0, 20);
-    border: 1px solid rgba(255, 0, 200, 0.3);
-    border-radius: 14px;
-    padding: 35px;
+    gap: 26px;
 }
 
 .skills .html {
-    width: 100%;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 20px;
+    gap: 18px;
 }
 
 .skills h4 {
-    width: 180px;
-    font-size: 1.1rem;
+    width: 150px;
+    font-size: 1rem;
+    font-weight: 600;
     display: flex;
     align-items: center;
     gap: 10px;
+}
+
+.skills h4 i {
+    color: var(--muted);
+    font-size: 1.2rem;
+    width: 22px;
+    text-align: center;
 }
 
 .skills progress {
@@ -144,195 +126,144 @@ main::-webkit-scrollbar-thumb {
     -moz-appearance: none;
     appearance: none;
     flex: 1;
-    height: 12px;
+    height: 8px;
+    border: none;
+    border-radius: 4px;
+    background: #e8e8e4;
+    overflow: hidden;
 }
 
 .skills progress::-webkit-progress-bar {
-    background-color: #2d2c2c;
-    border-radius: 10px;
+    background: #e8e8e4;
+    border-radius: 4px;
 }
 
 .skills progress::-webkit-progress-value {
-    background: linear-gradient(90deg, #ff00c8, #fc00b9);
-    border-radius: 10px;
-    transition: width 0.4s ease;
+    background: var(--accent);
+    border-radius: 4px;
 }
 
-/* ================= PROJECTS SECTION ================= */
+.skills progress::-moz-progress-bar {
+    background: var(--accent);
+    border-radius: 4px;
+}
+
+.skills span {
+    width: 40px;
+    text-align: right;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
 .project {
-    width: 100%;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
-}
-
-.project div {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 12px;
-    overflow: hidden;
-    transition: transform 0.3s ease, border-color 0.3s ease;
-}
-
-.project div:hover {
-    transform: translateY(-5px) rotate(-1deg);
-    border-color: #fc00b9;
-}
-
-.project div h1 {
-    font-size: 1.2rem;
-    padding: 14px 16px;
-    background: rgba(27, 0, 20, 0.9);
-    letter-spacing: 1px;
+    gap: 40px 32px;
 }
 
 .project div img {
     width: 100%;
-    height: 230px;
+    height: 240px;
     object-fit: cover;
     display: block;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #efefeb;
 }
 
-/* ================= CONTACT SECTION ================= */
+.project div h1 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
 .contact {
-    width: 100%;
-    height: 100%;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 40px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
 }
 
 .contact a {
+    color: var(--ink);
     text-decoration: none;
-    font-size: 1.6rem;
+    font-size: 1.15rem;
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 16px 26px;
-    border: 1px solid rgba(255, 0, 200, 0.4);
-    border-radius: 12px;
-    background: rgba(27, 0, 20, 0.8);
-    transition: all 0.25s ease;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s;
 }
 
-.contact a:hover {
-    transform: translateY(-4px) rotate(-3deg);
-    background: #fc00b9;
-    color: black;
+.contact a i {
+    width: 26px;
+    font-size: 1.4rem;
+    text-align: center;
+    color: var(--muted);
+    transition: color 0.2s;
 }
 
+.contact a:hover,
 .contact a:hover i {
-    color: black;
+    color: var(--accent);
 }
 
-
-/* ========================================================
-   MOBILE RESPONSIVE CSS (@media max-width: 768px)
-   ======================================================== */
 @media (max-width: 768px) {
     body {
-        min-height: 100dvh;
-        padding: 12px;
-        gap: 12px;
+        padding: 0 5%;
     }
 
     header {
-        order: -1;
         flex-direction: column;
-        padding: 12px;
-        gap: 10px;
-    }
-
-    .logo h2 {
-        font-size: 1.25rem;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 18px 0 14px;
     }
 
     .nav-buttons {
         width: 100%;
-        justify-content: space-between;
-        gap: 4px;
+        gap: 2px;
+        margin-left: -8px;
     }
 
     .nav-buttons button {
         flex: 1;
-        min-width: 0;
-        min-height: 40px;
-        padding: 6px 4px;
-        font-size: clamp(12px, 3.4vw, 14px);
-        white-space: nowrap;
+        padding: 8px 4px;
+        font-size: 0.9rem;
     }
 
     main {
-        height: 78dvh;
-        padding: 16px;
-        border-radius: 12px;
-    }
-
-    /* About on Mobile */
-    .about {
-        padding: 10px;
-        align-items: flex-start;
+        padding: 32px 0 48px;
     }
 
     .about h1 {
-        font-size: 1.15rem;
-        line-height: 1.6;
-        text-align: left;
+        font-size: 1.2rem;
     }
 
-    /* Skills on Mobile */
     .skills {
-        padding: 18px 14px;
-        gap: 18px;
-        margin: 0;
+        gap: 22px;
     }
 
     .skills .html {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
+        flex-wrap: wrap;
+        gap: 8px 12px;
     }
 
     .skills h4 {
         width: 100%;
-        font-size: 0.95rem;
     }
 
-    .skills progress {
-        width: 100%;
-        height: 10px;
+    .skills span {
+        width: auto;
     }
 
-    /* Projects on Mobile */
     .project {
         grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .project div h1 {
-        font-size: 1rem;
-        padding: 10px 12px;
+        gap: 28px;
     }
 
     .project div img {
-        height: 180px;
-    }
-
-    /* Contact on Mobile */
-    .contact {
-        flex-direction: column;
-        justify-content: center;
-        gap: 16px;
-        height: auto;
-        margin: auto 0;
-    }
-
-    .contact a {
-        width: 100%;
-        justify-content: center;
-        font-size: 1.2rem;
-        padding: 14px;
+        height: 200px;
     }
 }
